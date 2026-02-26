@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Spark</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1e3a8a, var(--bg) 55%);
+      color: var(--text);
+      padding: 1rem;
+    }
+
+    .card {
+      width: min(700px, 100%);
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    #quote {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: bold;
+      color: var(--text);
+      margin: 1.5rem 0;
+      min-height: 3.2rem;
+      transition: opacity 0.25s ease;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #22d3ee);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.8rem 1.4rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 10px 18px rgba(14, 165, 233, 0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .tip {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Study Spark ⚡</h1>
+    <p>
+      Keep your momentum strong. Click the button whenever you need a fresh push while studying.
+    </p>
+
+    <div id="quote">"Small progress every day adds up to big results."</div>
+
+    <button id="motivateBtn" type="button">Give Me Motivation</button>
+    <div class="tip">Each click shows a new study motivation message.</div>
+  </main>
+
+  <script>
+    const quotes = [
+      '"Your future is created by what you do today, not tomorrow."',
+      '"Focus for 25 minutes now; your goals will thank you later."',
+      '"You do not have to be perfect, just consistent."',
+      '"Every page you study is one step closer to success."',
+      '"Discipline beats motivation when motivation feels low."',
+      '"Hard work in silence lets your results make the noise."',
+      '"The struggle you feel today builds the strength you need tomorrow."',
+      '"Start where you are, use what you have, do what you can."'
+    ];
+
+    const quoteText = document.getElementById('quote');
+    const motivateBtn = document.getElementById('motivateBtn');
+    let lastIndex = -1;
+
+    motivateBtn.addEventListener('click', () => {
+      let nextIndex;
+      do {
+        nextIndex = Math.floor(Math.random() * quotes.length);
+      } while (quotes.length > 1 && nextIndex === lastIndex);
+
+      lastIndex = nextIndex;
+      quoteText.style.opacity = '0';
+
+      setTimeout(() => {
+        quoteText.textContent = quotes[nextIndex];
+        quoteText.style.opacity = '1';
+      }, 130);
+    });
+  </script>
+</body>
+</html>
